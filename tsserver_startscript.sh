@@ -18,16 +18,7 @@ do_start() {
 			rm $PID_FILE
 		fi
 	fi
-	if [ $(id -u) -eq 0 ]; then
-		echo "WARNING ! For security reasons we advise: DO NOT RUN THE SERVER AS ROOT"
-		c=1
-		while [ "$c" -le 10 ]; do
-			echo -n "!"
-			sleep 1
-			c=$(($c + 1))
-		done
-		echo "!"
-	fi
+
 	echo "Starting the TeamSpeak 6 server"
 	if [ ! -e "$BINARYNAME" ]; then
 		echo "Could not find binary, aborting"
